@@ -1,0 +1,178 @@
+/* ================================================
+   BaseNode.module.css - VectorShift Node Styling
+   (Updated for Phase 7 Glassmorphism)
+   ================================================ */
+
+.nodeContainer {
+  min-width: 240px;
+  /* Background and border are now handled by inline styles for dynamic customization */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  font-family: var(--font-family, 'Inter', sans-serif);
+  overflow: hidden;
+  transition: 
+    transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1), 
+    box-shadow 0.25s ease, 
+    border-color 0.25s ease;
+}
+
+/* Node hover removed */
+
+/* === Node Header === */
+.nodeHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.nodeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.nodeIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nodeLabel {
+  flex: 1;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em; /* Tracking for premium feel */
+  color: var(--color-text-primary);
+}
+
+/* === Node Body === */
+.nodeBody {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.15); /* Softer body contrast */
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* === Form Fields === */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.fieldInput,
+.fieldSelect,
+.fieldTextarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: #111; /* Premium dark background */
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Slightly more visible border */
+  border-radius: 10px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.fieldInput:focus,
+.fieldSelect:focus,
+.fieldTextarea:focus {
+  border-color: var(--color-purple-primary);
+  background: #000;
+  box-shadow: 0 0 0 2px rgba(188, 125, 255, 0.3); /* Sharp focus ring */
+}
+
+.fieldInput::placeholder,
+.fieldTextarea::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.fieldSelect {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238B7DA8' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+
+
+.fieldSelect option {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  padding: 12px;
+}
+
+.fieldTextarea {
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* === Static Content === */
+.staticContent {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* === Handles (Enhanced) === */
+/* === Handles (Enhanced) === */
+.handle {
+  width: 16px !important;
+  height: 16px !important;
+  background: var(--color-cyan-accent) !important;
+  border: 2px solid #000 !important;
+  box-shadow: 0 0 0 1px rgba(129, 237, 251, 0.5); /* Glowing outline */
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+
+
+.handleSource {
+  background: var(--color-purple-primary) !important;
+  box-shadow: 0 0 0 1px rgba(188, 125, 255, 0.5);
+}
+
+
+
+/* === Handle Labels === */
+.handleLabel {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+
+
+.handleLabelLeft { right: calc(100% + 12px); }
+.handleLabelRight { left: calc(100% + 12px); }

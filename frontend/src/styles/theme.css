@@ -1,0 +1,129 @@
+:root {
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #0a0a0a;
+  --color-bg-node: rgba(15, 15, 15, 0.7);
+  --color-bg-elevated: rgba(26, 26, 26, 0.8);
+
+  --color-purple-primary: #bc7dff;
+  --color-purple-light: #d4a8ff;
+  --color-cyan-accent: #81edfb;
+  --color-gradient-start: #bc7dff;
+  --color-gradient-end: #ff7eb3;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #e6ddfd;
+  --color-text-muted: #8b7da8;
+
+  --color-badge-beginner: #bc7dff;
+  --color-badge-intermediate: #ffab42;
+  --color-badge-advanced: #81edfb;
+
+  --color-border: rgba(188, 125, 255, 0.2);
+  --color-border-hover: rgba(188, 125, 255, 0.5);
+  --color-border-focus: #bc7dff;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 100px;
+
+  --shadow-node: 0 0 0 1px rgba(188, 125, 255, 0.1), 0 2px 4px rgba(0, 0, 0, 0.2), 0 12px 24px rgba(0, 0, 0, 0.4);
+  --shadow-node-hover: 0 0 0 1px rgba(188, 125, 255, 0.3), 0 4px 8px rgba(0, 0, 0, 0.2), 0 20px 40px rgba(0, 0, 0, 0.5);
+  --shadow-dock: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 16px rgba(188, 125, 255, 0.4);
+
+  --gradient-primary: linear-gradient(135deg, #bc7dff 0%, #ff7eb3 100%);
+  --back-drop-blur: blur(12px);
+  --color-edge: #4a4a4a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+.react-flow__background {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.react-flow__edge-path {
+  stroke: var(--color-edge) !important;
+  stroke-width: 2px !important;
+  transition: all 0.3s ease;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--color-cyan-accent) !important;
+  stroke-width: 3px !important;
+  filter: drop-shadow(0 0 6px var(--color-cyan-accent));
+}
+
+.react-flow__connection-line {
+  stroke: var(--color-cyan-accent) !important;
+  stroke-width: 2px !important;
+  stroke-dasharray: 5;
+  animation: dash 1s linear infinite;
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -10; }
+}
+
+.react-flow__controls,
+.react-flow__minimap {
+  background: var(--color-bg-elevated) !important;
+  backdrop-filter: var(--backdrop-blur) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-dock) !important;
+  margin: 20px !important;
+}
+
+.react-flow__controls-button {
+  border-bottom: 1px solid var(--color-border) !important;
+  transition: 0.2s !important;
+}
+
+.react-flow__node.selected > div {
+  border-color: var(--color-cyan-accent) !important;
+  box-shadow: 0 0 0 1px var(--color-cyan-accent), var(--shadow-glow) !important;
+}
+
+.react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  border: 2px solid #000 !important;
+  transition: all 0.2s ease !important;
+}
+
+.react-flow__handle.target {
+  background: var(--color-cyan-accent) !important;
+  box-shadow: 0 0 0 2px rgba(129, 237, 251, 0.3) !important;
+  left: -6px !important;
+}
+
+.react-flow__handle.source {
+  background: var(--color-purple-primary) !important;
+  box-shadow: 0 0 0 2px rgba(188, 125, 255, 0.3) !important;
+  right: -6px !important;
+}
